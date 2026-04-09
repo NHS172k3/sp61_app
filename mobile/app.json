@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "NeighbourTask",
+    "slug": "sp0061",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./android/app/src/main/res/drawable/splashscreen_image.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#4CAF50"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "sg.edu.ntu.sp0061"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+        "backgroundColor": "#4CAF50"
+      },
+      "package": "sg.edu.ntu.sp0061",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "https",
+              "host": "sp0061.web.app",
+              "pathPrefix": "/task/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "scheme": "sp0061",
+    "plugins": [
+      [
+        "expo-barcode-scanner",
+        {
+          "cameraPermission": "Allow NeighbourTask to access camera to scan task QR codes."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow NeighbourTask to access your photos to add task images."
+        }
+      ],
+      "expo-font"
+    ]
+  }
+}

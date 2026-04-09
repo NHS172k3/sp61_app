@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdftotext /c/Users/harin/Downloads/sp61/SP_Final_Submission.pdf -)"
+    ]
+  }
+}
