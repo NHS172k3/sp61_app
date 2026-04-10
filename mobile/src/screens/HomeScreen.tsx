@@ -19,7 +19,7 @@ type Nav = NativeStackNavigationProp<RootStackParamList>;
 
 export default function HomeScreen() {
   const { tasks, isLoading } = useTasks();
-  const { firebaseUser } = useAuth();
+  const { firebaseUser, userProfile } = useAuth();
   const [search, setSearch] = useState('');
   const navigation = useNavigation<Nav>();
 
@@ -55,9 +55,17 @@ export default function HomeScreen() {
   });
 
   const activeTasks = filtered.filter((t) => t.status === 'open' || t.status === 'committed');
-  const completedToPay = tasks.filter(
-    (t) => t.status === 'completed' && t.creatorId === firebaseUser?.uid && !t.paidAt
-  );
+  const completedToPay = tasks.filter((t) => {
+    if (t.status !== 'completed' || t.paidAt) return false;
+
+    const isCreatorById = t.creatorId === firebaseUser?.uid;
+    const isCreatorByName =
+      !!userProfile?.displayName &&
+      !!t.creatorName &&
+      userProfile.displayName.trim().toLowerCase() === t.creatorName.trim().toLowerCase();
+
+    return isCreatorById || isCreatorByName;
+  });
 
   if (isLoading) {
     return (

@@ -129,7 +129,11 @@ export default function TaskDetailScreen() {
       })
     : '';
 
-  const isCreator = firebaseUser?.uid === task.creatorId;
+  const isCreator =
+    firebaseUser?.uid === task.creatorId ||
+    (!!userProfile?.displayName &&
+      !!task.creatorName &&
+      userProfile.displayName.trim().toLowerCase() === task.creatorName.trim().toLowerCase());
   const isCommitted = firebaseUser?.uid === task.committedUserId;
 
   return (
